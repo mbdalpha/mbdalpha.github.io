@@ -80,3 +80,9 @@ body {
 .post + .post {
   margin-top: 50px;
 }
+
+#content .tree {
+  color: #333;
+  font-size: 13px;
+  line-height: 1.15;
+}
