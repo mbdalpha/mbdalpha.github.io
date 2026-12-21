@@ -1,4 +1,4 @@
-// Shows my live heart rate, such as "72 bpm", in every [data-heart-rate] element:
+// Shows my live heart rate, such as "72", in every [data-heart-rate] element:
 //   <span data-heart-rate></span>
 //   <script src="/static/heartrate.js" defer></script>
 (() => {
@@ -6,7 +6,7 @@
   if (!elements.length) return;
 
   const show = (bpm) => {
-    for (const el of elements) el.textContent = bpm ? `${bpm} bpm` : "offline";
+    for (const el of elements) el.textContent = bpm ?? "offline";
   };
 
   const connect = () => {
