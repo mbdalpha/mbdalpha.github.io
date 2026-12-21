@@ -1,0 +1,47 @@
+name: Commit count
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: commit-count
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Count commits since the account was created
+        run: |
+          set -euo pipefail
+          total=0
+          for year in $(seq 2024 "$(date -u +%Y)"); do
+            # GitHub only gives a combined count for private work.
+            count=$(gh api graphql -F from="$year-01-01T00:00:00Z" -F to="$year-12-31T23:59:59Z" -f query='
+              query($from: DateTime!, $to: DateTime!) {
+                user(login: "mbdalpha") {
+                  contributionsCollection(from: $from, to: $to) {
+                    totalCommitContributions
+                    restrictedContributionsCount
+                  }
+                }
+              }' --jq '.data.user.contributionsCollection | .totalCommitContributions + .restrictedContributionsCount')
+            total=$((total + count))
+          done
+          test "$total" -gt 0
+          echo "{\"commits\":$total}" | tee commits.json
+      - name: Publish to the stats branch
+        run: |
+          set -euo pipefail
+          git init -q -b stats
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add commits.json
+          git commit -qm "Update commit count"
+          gh auth setup-git
+          git push -qf "https://github.com/$GH_REPO.git" stats
+      - name: Stop GitHub pausing this schedule after 60 quiet days
+        run: gh workflow enable commits.yaml
