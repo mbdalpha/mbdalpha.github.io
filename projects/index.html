@@ -1,0 +1,78 @@
+<html>
+<head>
+  <link rel="stylesheet" href="../static/style.css">
+  <meta charset="utf-8">
+  <title>Projects · mbdalpha</title>
+</head>
+<body>
+<div id="menu">
+<span class="title">mbdalpha</span>
+<ul>
+  <li><a href="../about/">About</a></li>
+  <li><a href="../projects/">Projects</a></li>
+  <li><a href="../blog/">Blog</a></li>
+  <li><a href="../links/">Links</a></li>
+</ul>
+</div>
+<div id="left">&nbsp;</div>
+<div id="content">
+
+<div class="post">
+<h3><a href="https://huggingface.co/spaces/mbdalpha/nemotron-4b-fhe">encrypted llm inference</a></h3>
+<div class="byline">december 2026 &middot; python, pytorch, ckks</div>
+<p>post-trained nvidia's nemotron-3-nano-4b to run under homomorphic encryption, so the server never sees your prompt or the reply. took the encryption-compatible model from 38.9% to 67.5% on benchmarks (measured unencrypted), and ran all 42 layers encrypted on 8 h100s.</p>
+<p>won <a href="https://whitecircle.com/halo/competition/submissions">best overall project</a> in the halo competition, out of 1,540 submissions. <a href="https://github.com/mbdalpha/halo/tree/work/competition/fhe_nemotron">code</a></p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/ft_grandprix">ft grand prix</a></h3>
+<div class="byline">2026 &middot; python, mujoco warp, stable-baselines3</div>
+<p>self-driving cars for the formula trinity x openai ai grand prix. i placed 4th with a pid wall-follower that steers using lidar.</p>
+<p>after the event i trained a reinforcement learning driver on the gpu, which laps in 22.1s in simulation against 29.4s for the wall-follower.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/paper-feed">paper feed</a></h3>
+<div class="byline">kotlin, nixos</div>
+<p>a daily research paper reader for e-ink android devices, with a self-hosted server that collects and rates new papers. ranking happens on the device, so your likes and reading history never leave it.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/radeon-fhe-llm">radeon fhe llm</a></h3>
+<div class="byline">c, go, opencl</div>
+<p>an experiment running a 405m parameter language model on encrypted inputs with an rx 5700 xt. the security estimates arent finished, so dont use it for anything private.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/moonlink-pwa">moonlink</a></h3>
+<div class="byline">javascript, web bluetooth</div>
+<p>a web app that lights up climbing problems on a moonboard over bluetooth. it works offline and has a searchable problem library. <a href="https://mbdalpha.github.io/moonlink-pwa/">demo</a></p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/vivado-mcp">vivado mcp</a></h3>
+<div class="byline">december 2026 &middot; python, tcl, mcp</div>
+<p>lets ai agents drive amd vivado: simulate and synthesise vhdl and verilog, check timing, and export schematics and waveforms.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/blackboard-mcp">blackboard mcp</a></h3>
+<div class="byline">python, mcp</div>
+<p>lets ai agents read and search your blackboard courses, including the text inside attachments.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/tcd-past-papers-mcp">tcd past papers mcp</a></h3>
+<div class="byline">december 2026 &middot; python, mcp</div>
+<p>lets ai agents find and read trinity past exam papers by module, going back to 2012/13. it uses your own college login and doesnt redistribute the papers.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/paseo2t3">paseo2t3</a></h3>
+<div class="byline">rust</div>
+<p>moves paseo, claude code and codex sessions into t3 code as threads you can pick back up.</p>
+</div>
+
+</div>
+</body>
+</html>
