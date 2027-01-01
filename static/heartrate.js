@@ -1,8 +1,8 @@
 // Shows my live heart rate, such as "72", in every [data-heart-rate] element,
 // today's steps in every [data-steps] element, and my GitHub commit count in every
 // [data-commits] element, which keeps its text until a count arrives. The parent
-// of a [data-steps] element is hidden while there is no step count:
-//   <span data-heart-rate></span>
+// of a [data-heart-rate] or [data-steps] element is hidden while it has no value:
+//   <span hidden>heart rate: <span data-heart-rate></span></span>
 //   <span hidden>steps: <span data-steps></span></span>
 //   <script src="/static/heartrate.js" defer></script>
 (() => {
@@ -11,12 +11,16 @@
   const commitCounts = document.querySelectorAll("[data-commits]");
   if (!heartRates.length && !stepCounts.length && !commitCounts.length) return;
 
-  const show = ({ bpm, steps, commits }) => {
-    for (const el of heartRates) el.textContent = bpm ?? "offline";
-    for (const el of stepCounts) {
-      el.textContent = steps ?? "";
-      el.parentElement.hidden = steps == null;
+  const showOrHide = (elements, value) => {
+    for (const el of elements) {
+      el.textContent = value ?? "";
+      el.parentElement.hidden = value == null;
     }
+  };
+
+  const show = ({ bpm, steps, commits }) => {
+    showOrHide(heartRates, bpm);
+    showOrHide(stepCounts, steps);
     if (commits == null) return;
     for (const el of commitCounts) {
       el.textContent = commits;
