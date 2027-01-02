@@ -20,7 +20,7 @@
 <div class="post">
 <h3><a href="https://huggingface.co/spaces/mbdalpha/nemotron-4b-fhe">encrypted llm inference</a></h3>
 <div class="byline">december 2026 &middot; python, pytorch, ckks</div>
-<p>post-trained nvidia's nemotron-3-nano-4b to run under homomorphic encryption, so the server never sees your prompt or the reply. took the encryption-compatible model from 38.9% to 67.5% on benchmarks, and ran all 42 layers encrypted on 8 h100s.</p>
+<p>post-trained nvidia's nemotron-3-nano-4b to run under homomorphic encryption, so the server never sees your prompt or the reply. running it under CKKS heavily degraded its proformance from 72.7% down to 38.9% on benchmarks, but I managed to take the encryption-compatible model back up to 67.5%, and ran all 42 layers encrypted on 8 h100s.</p>
 <p>won three 1st places in the <a href="https://whitecircle.com/halo/competition/submissions">white circle halo post-training competition</a>, out of 1,540 submissions: best overall project, nemotron post-training, and best use of nebius. <a href="https://github.com/mbdalpha/halo/tree/work/competition/fhe_nemotron">code</a></p>
 </div>
 
