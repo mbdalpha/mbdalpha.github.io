@@ -1,0 +1,72 @@
+<html>
+<head>
+  <link rel="stylesheet" href="../static/style.css">
+  <meta charset="utf-8">
+  <title>Projects · mbdalpha</title>
+</head>
+<body>
+<div id="menu">
+<span class="title">mbdalpha</span>
+<ul>
+  <li><a href="../">Home</a></li>
+  <li><a href="../projects/">Projects</a></li>
+  <li><a href="../blog/">Blog</a></li>
+  <li><a href="../links/">Links</a></li>
+</ul>
+</div>
+<div id="left">&nbsp;</div>
+<div id="content">
+
+<div class="post">
+<h3><a href="https://huggingface.co/spaces/mbdalpha/nemotron-4b-fhe">encrypted llm inference</a></h3>
+<div class="byline">december 2026 &middot; python, pytorch, ckks</div>
+<p>post-trained nvidia's nemotron-3-nano-4b to run under homomorphic encryption, so the server never sees your prompt or the reply. took the encryption-compatible model from 38.9% to 67.5% on benchmarks, and ran all 42 layers encrypted on 8 h100s.</p>
+<p>won three 1st places in the <a href="https://whitecircle.com/halo/competition/submissions">white circle halo post-training competition</a>, out of 1,540 submissions: best overall project, nemotron post-training, and best use of nebius. <a href="https://github.com/mbdalpha/halo/tree/work/competition/fhe_nemotron">code</a></p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/FT-Autonomous">formula trinity autonomous</a></h3>
+<div class="byline">october 2025 &ndash; september 2026 &middot; c++, python, kicad, can bus</div>
+<p>trinity's driverless formula student team. i was on the hardware team, and presented the real world ai presentation that came 1st at formula student uk.</p>
+<ul>
+  <li><b>car connector:</b> talks to the ads-dv car directly over can bus instead of going through the in-car pc, which cut competition setup from days to minutes.</li>
+  <li><b>rigby, our test rig:</b> wrote a shared serial library for the microcontrollers, reworked the steering code around it, and drew up the electrical system. <a href="https://github.com/FT-Autonomous/FT-Hardware">code</a></li>
+  <li><b>status light pcb:</b> designed the board for the car's autonomous status indicators in kicad.</li>
+  <li><b>docs:</b> wrote guides for the steering, serial library, circuit simulation and the car's raspberry pi. <a href="https://github.com/FT-Autonomous/ft_docs_2.0">source</a></li>
+  <li><b>ai grand prix:</b> placed 4th with a pid wall-follower that steers using lidar. afterwards i trained a reinforcement learning driver on the gpu, which laps in 22.1s in simulation against 29.4s for the wall-follower. <a href="https://github.com/mbdalpha/ft_grandprix">code</a></li>
+</ul>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/paseo2t3">paseo2t3</a></h3>
+<div class="byline">october 2026 &middot; rust</div>
+<p>moves paseo, claude code and codex sessions into t3 code as threads you can pick back up.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/vivado-mcp">vivado mcp</a></h3>
+<div class="byline">december 2026 &middot; python, tcl, mcp</div>
+<p>lets ai agents drive amd vivado: simulate and synthesise vhdl and verilog, check timing, and export schematics and waveforms.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/blackboard-mcp">blackboard mcp</a></h3>
+<div class="byline">december 2026 &middot; python, mcp</div>
+<p>lets ai agents read and search your blackboard courses, including the text inside attachments. it only reads, so it never posts or submits anything.</p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/moonlink-pwa">moonlink</a></h3>
+<div class="byline">june 2026 &middot; javascript, web bluetooth</div>
+<p>a web app that lights up climbing problems on a moonboard over bluetooth. it works offline and has a searchable problem library. <a href="https://mbdalpha.github.io/moonlink-pwa/">demo</a></p>
+</div>
+
+<div class="post">
+<h3><a href="https://github.com/mbdalpha/paper-feed">paper feed</a></h3>
+<div class="byline">december 2026 &middot; kotlin, nixos</div>
+<p>a daily research paper reader for e-ink android devices, with a self-hosted server that collects and rates new papers. ranking happens on the device, so your likes and reading history never leave it.</p>
+</div>
+
+</div>
+</body>
+</html>
